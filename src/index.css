@@ -1,0 +1,105 @@
+/* Global tokens + reset. Every module.css reads from :root. */
+:root {
+  /* Colour */
+  --color-ink: #142529;
+  --color-ink-soft: #1d363b;
+  --color-paper: #f4f7f6;
+  --color-white: #ffffff;
+  --color-blue: #0f6bff;
+  --color-blue-strong: #0a55d6;
+  --color-text: #142529;
+  --color-text-muted: #5b6e72;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.72);
+  --color-line: rgba(20, 37, 41, 0.12);
+  --color-line-on-dark: rgba(255, 255, 255, 0.18);
+  --color-focus: #7aa2ff;
+  --color-notice: #ebefe9;
+
+  /* Type */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-body);
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-h2: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  --fs-h1: clamp(2.6rem, 1.6rem + 4.5vw, 5rem);
+  --lh-tight: 1.08;
+  --lh-body: 1.6;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+  --space-9: 7rem;
+  --section-pad: clamp(3.5rem, 2rem + 6vw, 7rem);
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+  --shadow-lift: 0 18px 40px -18px rgba(20, 37, 41, 0.35);
+  --radius-button: 0.5rem;
+
+  /* Layout */
+  --container: 72rem;
+  --container-narrow: 48rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --header-h: 4.25rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+
+  --color-panel: #061318;
+  --color-lime: #dcf58b;
+  --color-lime-soft: #e4efc9;
+  --color-card: #f8f8f4;
+  --color-text-subtle: #6b7a78;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button, select { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

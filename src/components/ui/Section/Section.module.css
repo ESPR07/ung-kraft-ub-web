@@ -1,0 +1,22 @@
+.section { padding-block: var(--section-pad); }
+
+.light { background: var(--color-paper); color: var(--color-text); }
+.white { background: var(--color-white); color: var(--color-text); }
+.dark { background: var(--color-ink); color: var(--color-text-on-dark); }
+
+.header {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: 40rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+
+.intro { color: var(--color-text-muted); font-size: var(--fs-lg); }
+.dark .intro { color: var(--color-text-on-dark-muted); }

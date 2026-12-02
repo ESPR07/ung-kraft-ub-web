@@ -1,0 +1,27 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: rgba(20, 37, 41, 0.72);
+  overflow-y: auto;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lift);
+}
+
+.title { font-size: var(--fs-h2); line-height: var(--lh-tight); letter-spacing: -0.02em; }
+.lead { margin-top: var(--space-3); color: var(--color-text-muted); }
+.subtitle { margin-top: var(--space-5); font-size: var(--fs-h3); }
+.steps { margin-top: var(--space-2); padding-left: 1.25rem; list-style: decimal; display: grid; gap: var(--space-1); }
+.text { margin-top: var(--space-2); }
+.note { margin-block: var(--space-5); color: var(--color-text-muted); font-size: var(--fs-sm); }

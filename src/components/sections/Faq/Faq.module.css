@@ -1,0 +1,6 @@
+.faq {
+  padding-block: var(--section-pad);
+  background: var(--color-paper);
+}
+
+.list { border-top: 1px solid var(--color-line); }
