@@ -1,9 +1,9 @@
 .card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   min-width: 0;
   overflow-wrap: anywhere;
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
   padding: var(--space-5);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -37,3 +37,36 @@
 .fact { display: flex; justify-content: space-between; gap: var(--space-4); }
 .fact dt { color: var(--color-text-muted); }
 .fact dd { margin: 0; font-weight: 700; text-align: right; }
+
+.bidBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.bidSummary { display: grid; font-size: var(--fs-sm); }
+.bidSummary span { color: var(--color-text-muted); }
+
+.bidsSummary {
+  cursor: pointer;
+  color: var(--color-blue-strong);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.bidList { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+
+.bid {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: var(--fs-sm);
+}
+
+.bidHead { display: flex; justify-content: space-between; gap: var(--space-3); }
+.bidMessage { margin-top: var(--space-1); color: var(--color-text-muted); }

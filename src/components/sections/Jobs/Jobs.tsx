@@ -1,16 +1,18 @@
 import { JOB_TYPES, TIME_SLOTS } from "../../../data";
 import { Button, Chip, Section, SectionHeader } from "../../ui";
 import styles from "./Jobs.module.css";
-import type { Job } from "../../../types";
+import type { Job, Bid } from "../../../types";
 import { JobCard } from "./JobCard";
 import { useState } from "react";
 
 interface JobsProps {
   jobs: Job[];
+  bids: Bid[];
   onPostJob: () => void;
+  onBid: (job: Job) => void;
 }
 
-export function Jobs({ jobs, onPostJob }: JobsProps) {
+export function Jobs({ jobs, bids, onPostJob, onBid }: JobsProps) {
   const [timing, setTiming] = useState<string | null>(null);
   const [type, setType] = useState<string>(JOB_TYPES[0]);
 
@@ -80,7 +82,12 @@ export function Jobs({ jobs, onPostJob }: JobsProps) {
       {visibleJobs.length > 0 ? (
         <ul className={styles.list} aria-live="polite">
           {visibleJobs.map((job) => (
-            <JobCard key={job.id} job={job} />
+            <JobCard
+              key={job.id}
+              job={job}
+              bids={bids.filter((b) => b.jobId === job.id)}
+              onBid={onBid}
+            />
           ))}
         </ul>
       ) : (
