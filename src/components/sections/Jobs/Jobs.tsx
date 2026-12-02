@@ -2,7 +2,11 @@ import { JOB_TYPES, TIME_SLOTS } from '../../../data';
 import { Button, Chip, Section, SectionHeader } from '../../ui';
 import styles from './Jobs.module.css';
 
-export function Jobs() {
+interface JobsProps {
+  onPostJob: () => void;
+}
+
+export function Jobs({ onPostJob }: JobsProps) {
   return (
     <Section id="jobber" tone="light">
       <div className={styles.top}>
@@ -11,7 +15,7 @@ export function Jobs() {
           eyebrow="Finn din neste mulighet"
           title="Jobber som trenger deg."
         />
-        <Button size="lg">Legg ut en jobb</Button>
+         <Button size="lg" onClick={onPostJob}>Legg ut en jobb</Button>
       </div>
 
       <p className={styles.label} id="time-label">Når passer det å jobbe? Velg en kategori.</p>
@@ -33,7 +37,7 @@ export function Jobs() {
             ))}
           </select>
         </label>
-        <Button variant="outline">Mine jobber og bud</Button>
+         <Button size="lg" onClick={onPostJob}>Legg ut en jobb</Button>
       </div>
 
       <div className={styles.list} aria-live="polite">

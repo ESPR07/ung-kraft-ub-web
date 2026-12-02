@@ -9,12 +9,14 @@ import {
   InstallBanner,
   InstallModal,
   Jobs,
+  PostJobModal,
   Services,
   Steps,
 } from './components';
 
 export function App() {
   const [installOpen, setInstallOpen] = useState(false);
+  const [postJobOpen, setPostJobOpen] = useState(false);
 
   return (
     <>
@@ -24,13 +26,15 @@ export function App() {
         <Hero />
         <Services />
         <Steps />
-        <Jobs />
+        <Jobs onPostJob={() => setPostJobOpen(true)} />
         <Audience />
         <Faq />
-        <FinalCta />
+        <FinalCta onPostJob={() => setPostJobOpen(true)} />
       </main>
       <Footer />
+
       <InstallModal open={installOpen} onClose={() => setInstallOpen(false)} />
+      <PostJobModal open={postJobOpen} onClose={() => setPostJobOpen(false)} />
     </>
   );
 }

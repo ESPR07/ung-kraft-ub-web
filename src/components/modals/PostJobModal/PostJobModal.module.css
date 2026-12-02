@@ -1,0 +1,12 @@
+.form { display: grid; gap: var(--space-4); }
+
+/* auto-fill (not auto-fit) so a lone field, like "Område", stays half width. */
+.row {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+.submit { justify-self: start; }
+
+.arrow { width: 1.15em; height: 1.15em; }

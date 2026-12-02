@@ -6,3 +6,6 @@ export { Eyebrow } from './Eyebrow';
 export { Section, SectionHeader } from './Section';
 export { Chip } from './Chip';
 export { AccordionItem } from './Accordion';
+export { Modal } from './Modal';
+export { Field } from './Field';
+export { Notice } from './Notice';
