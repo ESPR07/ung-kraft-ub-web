@@ -10,7 +10,7 @@ export function HeroVisual() {
 
       <img
         className={styles.logo}
-        src="/src/assets/logo.png"
+        src="/logo.png"
         alt="UngKraft – hvit U og blå pil som peker oppover"
         width={480}
         height={480}

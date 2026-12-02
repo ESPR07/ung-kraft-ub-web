@@ -10,7 +10,7 @@ export function InstallBanner({ onInstallClick }: InstallBannerProps) {
   return (
     <div className={styles.banner}>
       <Container className={styles.inner}>
-        <img className={styles.icon} src="/src/assets/logo.png" alt="Logo" width={48} height={48} />
+        <img className={styles.icon} src="/logo.png" alt="Logo" width={48} height={48} />
         <div className={styles.text}>
           <strong className={styles.title}>UngKraft rett på hjemskjermen</strong>
           <span className={styles.sub}>Åpne småjobbene med ett trykk. Ingen appbutikk nødvendig.</span>
