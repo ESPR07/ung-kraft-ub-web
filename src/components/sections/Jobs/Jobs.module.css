@@ -38,8 +38,21 @@
   cursor: pointer;
 }
 
-.list { margin-top: var(--space-6); min-height: 8rem; }
-.empty { color: var(--color-text-muted); }
+.list {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  margin-top: var(--space-6);
+}
+
+.empty {color: var(--color-text-muted); }
+
+.emptyState {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-top: var(--space-6);
+}
 
 .srOnly {
   position: absolute;
@@ -48,4 +61,12 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

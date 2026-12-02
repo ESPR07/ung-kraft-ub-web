@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Audience,
   Faq,
@@ -12,11 +12,14 @@ import {
   PostJobModal,
   Services,
   Steps,
-} from './components';
+} from "./components";
+import { useJobs } from "./hooks";
 
 export function App() {
   const [installOpen, setInstallOpen] = useState(false);
   const [postJobOpen, setPostJobOpen] = useState(false);
+
+  const { jobs, addJob } = useJobs();
 
   return (
     <>
@@ -26,7 +29,7 @@ export function App() {
         <Hero />
         <Services />
         <Steps />
-        <Jobs onPostJob={() => setPostJobOpen(true)} />
+        <Jobs jobs={jobs} onPostJob={() => setPostJobOpen(true)} />
         <Audience />
         <Faq />
         <FinalCta onPostJob={() => setPostJobOpen(true)} />
@@ -34,7 +37,11 @@ export function App() {
       <Footer />
 
       <InstallModal open={installOpen} onClose={() => setInstallOpen(false)} />
-      <PostJobModal open={postJobOpen} onClose={() => setPostJobOpen(false)} />
+      <PostJobModal
+        open={postJobOpen}
+        onClose={() => setPostJobOpen(false)}
+        onSubmit={addJob}
+      />
     </>
   );
 }
